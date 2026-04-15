@@ -221,6 +221,27 @@ cp .env.example .env
 ## Caso 1 (simple)
 python src/main.py --original data/test_contracts/images/contract_1_fullstack.png --amendment data/test_contracts/images/amendment_1_2_fullstack.png
 
+Salida:
+2026-04-14 20:45:41 | INFO | contract-comparison-ai | Iniciando parsing del contrato original...
+2026-04-14 20:45:45 | INFO | contract-comparison-ai | Iniciando parsing de la adenda...
+2026-04-14 20:45:49 | INFO | contract-comparison-ai | Ejecutando ContextualizationAgent...
+2026-04-14 20:46:08 | INFO | contract-comparison-ai | Ejecutando ExtractionAgent...
+2026-04-14 20:46:14 | INFO | contract-comparison-ai | Validando salida final con Pydantic...
+{
+  "sections_changed": [
+    "CLÁUSULA SEGUNDA - OBJETO",
+    "CLÁUSULA TERCERA - FUNCIONES",
+    "CLÁUSULA CUARTA - REMUNERACIÓN",
+    "CLÁUSULA QUINTA - VIGENCIA"
+  ],
+  "topics_touched": [
+    "alcance del servicio",
+    "remuneración",
+    "vigencia"
+  ],
+  "summary_of_the_change": "Se agregó la ampliación del alcance del contrato y la inclusión de nuevas funciones para el DESARROLLADOR, específicamente la integración con APIs externas y soporte correctivo de incidencias críticas. Se eliminó la remuneración anterior de USD 2,500, que fue modificada a USD 3,000 a partir del 01 de abril de 2026. Además, se modificó la vigencia del contrato, extendiéndola de 6 meses a 9 meses desde el 01 de enero de 2026. El impacto general del cambio es una mejora en las condiciones del servicio y un aumento en la remuneración, lo que puede influir en la planificación y ejecución de los servicios."
+}
+
 ## Caso 2 (medio)
 python src/main.py --original data/test_contracts/images/contract_2_pool.png --amendment data/test_contracts/images/amendment_2_1_pool.png
 
